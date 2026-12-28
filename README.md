@@ -6,7 +6,7 @@
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
     <img
       src="assets/hero-dark.svg"
-      alt="THE AKSHAT ENGINE — Floating isometric city for Akshat Awasthi, CSE undergraduate at SRM IST (KTR), Class of 2027, specializing in Backend, AI/ML, and DevOps. Four labeled districts surround the core reactor: NoteForge Pro, ResearchPilot AI, Degree Planner, and Deep-Sea Rescue."
+      alt="THE AKSHAT ENGINE — Living floating isometric city for Akshat Awasthi, B.Tech CSE (Core) undergraduate at SRM IST (KTR), Class of 2027, specializing in Backend Development, AI/ML, Local-First AI Tools, and Docker/containerized deployments. Four labeled districts surround the core reactor: NoteForge Pro, ResearchPilot AI, Degree Planner, and Deep-Sea Rescue."
       width="100%"
     >
   </picture>
@@ -18,15 +18,71 @@ First Place at STEAM Hackathon 2025, and presented my Deep-Sea Rescue sonar syst
 
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/divider-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/divider-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-dark.svg" alt="" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/telemetry-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/telemetry-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg">
+    <img
+      src="assets/telemetry-dark.svg"
+      alt="Live GitHub Telemetry for Akshat29-creator displaying real public repository count, total stars, followers, 365-day contributions, active days, a 3D isometric contribution voxel skyline, and active primary programming languages pushed since 2025. Auto-updated every 6 hours via GitHub Actions."
+      width="100%"
+    >
+  </picture>
+  <br>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/activity-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+    <img
+      src="assets/activity-dark.svg"
+      alt="Real-time GitHub activity console showing the latest public commits and recently updated repositories for Akshat29-creator, refreshed automatically every 6 hours via GitHub Actions."
+      width="100%"
+    >
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/divider-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/divider-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-dark.svg" alt="" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg">
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/stack-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
     <img
       src="assets/stack-dark.svg"
-      alt="Tech Stack grouped into five isometric tile modules: Backend (FastAPI, Node.js, REST APIs, WebSockets, SSE, SQLAlchemy, Pydantic, OAuth, JWT), AI/ML (LLMs, LangGraph, Multi-Agent, RAG, Vector Search, LLM Eval, Ollama, YOLOv8, Vision), DevOps and Cloud (Docker, Compose, Kubernetes, AWS, GitHub Actions, OpenTelemetry, Prometheus, Grafana, Git), Databases (PostgreSQL, pgvector, MongoDB, Redis, MinIO), and Languages and UI (Python, TypeScript, C++, JavaScript, SQL, React, Next.js, Tailwind). Core CS: DSA and System Design."
+      alt="Technology Stack grouped into six isometric modules: Backend (FastAPI, Node.js, REST APIs, WebSockets, SSE, SQLAlchemy, Pydantic, OAuth, JWT), AI/ML (LLMs, LangGraph, Multi-Agent, RAG, Vector Search, LLM Eval, Ollama, YOLOv8, Vision), Frontend (React, Next.js, Tailwind CSS, Framer Motion, React Flow, Zustand, React Query), Databases (PostgreSQL, pgvector, MongoDB, Redis, MinIO), DevOps and Cloud (Docker, Compose, Kubernetes, AWS, GitHub Actions, OpenTelemetry, Prometheus, Grafana, Git), and Programming Languages (Python, TypeScript, C++, JavaScript, SQL). Core CS: DSA and System Design."
       width="100%"
     >
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/divider-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/divider-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-dark.svg" alt="" width="100%">
   </picture>
 </p>
 
@@ -92,16 +148,25 @@ First Place at STEAM Hackathon 2025, and presented my Deep-Sea Rescue sonar syst
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/contact-banner-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/contact-banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/contact-banner-light.svg">
-    <img src="assets/contact-banner-dark.svg" alt="Contact — Isometric transmission relay satellite beaming email and LinkedIn links." width="100%">
+    <img src="assets/contact-banner-dark.svg" alt="Contact — Isometric relay satellite beaming GitHub, email, and LinkedIn links." width="100%">
   </picture>
   <br>
+  <a href="https://github.com/Akshat29-creator">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/contact-github-mobile-dark.svg">
+      <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/contact-github-mobile-light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/contact-github-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/contact-github-light.svg">
+      <img src="assets/contact-github-dark.svg" alt="GitHub profile: @Akshat29-creator" width="32%">
+    </picture>
+  </a>
   <a href="mailto:akshatawasthi207@gmail.com">
     <picture>
       <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/contact-email-mobile-dark.svg">
       <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/contact-email-mobile-light.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/contact-email-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/contact-email-light.svg">
-      <img src="assets/contact-email-dark.svg" alt="Email Akshat Awasthi at akshatawasthi207@gmail.com" width="49%">
+      <img src="assets/contact-email-dark.svg" alt="Email Akshat Awasthi at akshatawasthi207@gmail.com" width="32%">
     </picture>
   </a>
   <a href="https://www.linkedin.com/in/akshat-awasthi-0774a0211">
@@ -110,8 +175,7 @@ First Place at STEAM Hackathon 2025, and presented my Deep-Sea Rescue sonar syst
       <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/contact-linkedin-mobile-light.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/contact-linkedin-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/contact-linkedin-light.svg">
-      <img src="assets/contact-linkedin-dark.svg" alt="Connect with Akshat Awasthi on LinkedIn (in/akshat-awasthi-0774a0211)" width="49%">
+      <img src="assets/contact-linkedin-dark.svg" alt="Connect with Akshat Awasthi on LinkedIn (in/akshat-awasthi-0774a0211)" width="32%">
     </picture>
   </a>
 </p>
-

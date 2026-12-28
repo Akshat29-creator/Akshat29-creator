@@ -7,6 +7,7 @@ Zero JS, zero external assets, inline prefers-reduced-motion support.
 
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -32,6 +33,16 @@ from iso import (
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
+LIVE_DATA_PATH = ROOT / "data" / "github_live.json"
+
+
+def _load_live_flagship() -> dict[str, dict[str, Any]]:
+    if not LIVE_DATA_PATH.exists():
+        return {}
+    try:
+        return json.loads(LIVE_DATA_PATH.read_text(encoding="utf-8")).get("flagship", {})
+    except Exception:
+        return {}
 
 MONO_FONT = "'JetBrains Mono','Cascadia Code','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS_FONT = "'Space Grotesk','Inter','Segoe UI',system-ui,-apple-system,sans-serif"
@@ -586,6 +597,8 @@ def build_styles() -> str:
   }}
   .pulse {{ animation: pl 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
   @keyframes pl {{ 0%, 100% {{ opacity: 0.72; transform: scale(1); }} 50% {{ opacity: 1; transform: scale(1.12); }} }}
+  .border-scan {{ stroke-dasharray: 120 2600; animation: bScan 7.5s linear var(--bd, 0s) infinite; }}
+  @keyframes bScan {{ from {{ stroke-dashoffset: 2720; }} to {{ stroke-dashoffset: 0; }} }}
   .seq {{ animation: sq 2.5s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center; }}
   @keyframes sq {{ 0%, 100% {{ opacity: 0.45; }} 45% {{ opacity: 1; }} }}
   .sonar-ping {{ animation: sp 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
@@ -738,10 +751,16 @@ def render_tags(tags: list[str], x_start: float, y: float, accent: str, t: dict[
     return "".join(out)
 
 
-def generate_card(proj: dict[str, Any], mode: str, mobile: bool) -> str:
+def generate_card(proj: dict[str, Any], mode: str, mobile: bool, live: dict[str, Any] | None = None) -> str:
     t = get_theme(mode)
     accent = t["colors"][proj["accent_key"]]
     alt = t["colors"][proj["alt_color_key"]]
+    live = live or {}
+    stars = int(live.get("stars") or 0)
+    pushed_ym = str(live.get("pushed_ym") or "")
+    lic = str(live.get("license") or "")
+    lang = str(live.get("language") or "")
+    homepage = str(live.get("homepage") or "")
     if mobile:
         width, height = 600, 268
         stage_x, stage_y, stage_w, stage_h = 16, 16, 200, 236
@@ -757,6 +776,20 @@ def generate_card(proj: dict[str, Any], mode: str, mobile: bool) -> str:
 
     diorama_svg = DIORAMAS[proj["slug"]](cam, t)
     title_x = stage_x + stage_w + (24 if not mobile else 20)
+    b_delay = -int(proj["code"]) * 1.8
+
+    meta_parts = []
+    if lang:
+        meta_parts.append(lang)
+    if stars > 0:
+        meta_parts.append(f"&#9733; {stars}")
+    if lic:
+        meta_parts.append(lic)
+    if pushed_ym:
+        meta_parts.append(f"UPDATED {pushed_ym}")
+    if homepage:
+        meta_parts.append("LIVE DEMO")
+    meta_str = "  &#183;  ".join(meta_parts)
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="pTitle pDesc">',
@@ -766,6 +799,7 @@ def generate_card(proj: dict[str, Any], mode: str, mobile: bool) -> str:
         build_styles(),
         f'<rect width="{width}" height="{height}" rx="12" fill="url(#bg)"/>',
         f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="11.5" fill="none" stroke="{t["border"]}" stroke-width="1"/>',
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="11.5" fill="none" stroke="{accent}" stroke-width="1.6" class="border-scan" style="--bd:{fmt(b_delay, 1)}s" opacity="0.88"/>',
         f'<line x1="20" y1="1.2" x2="{width - 120}" y2="1.2" stroke="url(#topBar)" stroke-width="2.2"/>',
         # Isometric stage recess
         f'<rect x="{stage_x}" y="{stage_y}" width="{stage_w}" height="{stage_h}" rx="9" fill="{t["stage_bg"]}" stroke="{t["border"]}" stroke-width="0.9"/>',
@@ -774,15 +808,16 @@ def generate_card(proj: dict[str, Any], mode: str, mobile: bool) -> str:
     ]
 
     if not mobile:
+        btn_label = "LIVE + REPO &#8599;" if homepage else "VIEW REPO &#8599;"
         parts.append(
             f'<circle cx="{title_x + 4}" cy="40" r="3.4" fill="{accent}" filter="url(#glowS)"/>'
             f'<text x="{title_x + 15}" y="44" font-size="10.2" letter-spacing="1.6" fill="{accent}" class="mono">{esc(proj["subtitle"])}</text>'
+            f'<text x="{width - 28}" y="44" text-anchor="end" font-size="9.5" letter-spacing="0.9" fill="{t["text_muted"]}" class="mono">{meta_str}</text>'
             f'<text x="{title_x}" y="78" font-size="25" font-weight="700" letter-spacing="-0.2" fill="{t["text_main"]}" class="sans">{esc(proj["title"])}</text>'
             f'<text x="{title_x}" y="109" font-size="14.2" fill="{t["text_sub"]}" class="sans">{esc(proj["desc"])}</text>'
             + render_tags(proj["tags"], title_x, 128, accent, t, fs=10.2, h=25, gap=7)
-            # Clean repo button on right
-            + f'<rect x="{width - 156}" y="70" width="128" height="38" rx="19" fill="{t["pill_bg"]}" stroke="{accent}" stroke-width="1.35"/>'
-            + f'<text x="{width - 92}" y="93.5" text-anchor="middle" font-size="11.2" font-weight="600" letter-spacing="0.8" fill="{t["text_main"]}" class="mono">VIEW REPO &#8599;</text>'
+            + f'<rect x="{width - 166}" y="76" width="138" height="38" rx="19" fill="{t["pill_bg"]}" stroke="{accent}" stroke-width="1.35"/>'
+            + f'<text x="{width - 97}" y="99.5" text-anchor="middle" font-size="10.8" font-weight="600" letter-spacing="0.7" fill="{t["text_main"]}" class="mono">{btn_label}</text>'
         )
     else:
         parts.append(
@@ -803,17 +838,19 @@ def generate_card(proj: dict[str, Any], mode: str, mobile: bool) -> str:
 
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    live_map = _load_live_flagship()
     for proj in PROJECTS:
+        live = live_map.get(proj["slug"])
         for mode in ("dark", "light"):
             for mobile in (False, True):
                 suffix = f"{'mobile-' if mobile else ''}{mode}"
                 name = f"project-{proj['slug']}-{suffix}.svg"
-                svg = generate_card(proj, mode, mobile)
+                svg = generate_card(proj, mode, mobile, live)
                 ET.fromstring(svg)
                 out = ASSETS_DIR / name
                 out.write_text(svg, encoding="utf-8")
                 kb = out.stat().st_size / 1024.0
-                assert kb < 1024.0, f"{name} exceeds 1 MB ({kb:.1f} KB)"
+                assert kb < 500.0, f"{name} exceeds 500 KB ({kb:.1f} KB)"
                 print(f"Generated {name:40s}  {kb:5.1f} KB")
 
 

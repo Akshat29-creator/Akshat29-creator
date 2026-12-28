@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 84" width="1200" height="84" role="img" aria-labelledby="cTitle cDesc">
 <title id="cTitle">Contact — Transmission Relay</title>
-<desc id="cDesc">Isometric relay satellite unfolding its solar panels and beaming signals to email and LinkedIn links.</desc>
+<desc id="cDesc">Isometric relay satellite unfolding its solar panels and beaming signals to GitHub, email, and LinkedIn links.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f8fbff"/><stop offset="50%" stop-color="#e9f0fb"/><stop offset="100%" stop-color="#f8fbff"/></linearGradient>
   <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.15"/><stop offset="50%" stop-color="#6d28d9" stop-opacity="0.85"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.15"/></linearGradient>
@@ -11,8 +11,6 @@
 <style><![CDATA[
   .mono { font-family: 'JetBrains Mono','Cascadia Code','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
   .sans { font-family: 'Space Grotesk','Inter','Segoe UI',system-ui,-apple-system,sans-serif; }
-
-  /* Satellite unfolds solar wings with elastic overshoot (11.0s cycle!) */
   .wing-l, .wing-r {
     animation: wingUnfold 11s cubic-bezier(.18,.88,.32,1) infinite;
     transform-origin: 0px 0px;
@@ -27,26 +25,12 @@
   }
   .sat-bob { animation: sbob 5.5s cubic-bezier(.45,.05,.55,.95) infinite; }
   @keyframes sbob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
-
   .dish-flash { animation: dishF 11s ease-out infinite; transform-origin: 0px 0px; }
-  @keyframes dishF {
-    0%, 24%, 44%, 64%, 100% { transform: scale(1); opacity: 0.9; }
-    10%, 30%, 50% { transform: scale(1.65); opacity: 1; }
-  }
-
+  @keyframes dishF { 0%, 24%, 44%, 64%, 100% { transform: scale(1); opacity: 0.9; } 10%, 30%, 50% { transform: scale(1.65); opacity: 1; } }
   .sig { animation: sigPulse 2.75s cubic-bezier(.16,.88,.3,1) var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes sigPulse { 0% { opacity: 0.92; transform: scale(0.75); } 100% { opacity: 0; transform: scale(1.42); } }
-
-  /* Badge receives pulse flash along its top edge (text stays 100% solid & static!) */
-  .edge-recv {
-    animation: edgeR 11s ease-out infinite;
-    opacity: 0.65;
-  }
-  @keyframes edgeR {
-    0%, 18%, 38%, 58%, 100% { opacity: 0.60; }
-    24%, 44%, 64% { opacity: 1; }
-  }
-
+  .edge-recv { animation: edgeR 11s ease-out var(--d, 0s) infinite; opacity: 0.65; }
+  @keyframes edgeR { 0%, 18%, 38%, 58%, 100% { opacity: 0.60; } 24%, 44%, 64% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
     .wing-l, .wing-r { transform: none !important; }
@@ -57,7 +41,7 @@
 <line x1="20" y1="1.2" x2="1180" y2="1.2" stroke="url(#lineG)" stroke-width="1.8"/>
 <text x="28" y="46" font-size="10.8" letter-spacing="1.8" fill="#0f172a" font-weight="700" class="mono">CONTACT</text>
 <path d="M544,32 Q536,42 544,52" fill="none" stroke="#0284c7" stroke-width="1.25" class="sig" style="--d:0s"/><path d="M656,32 Q664,42 656,52" fill="none" stroke="#db2777" stroke-width="1.25" class="sig" style="--d:0s"/><path d="M533,32 Q524,42 533,52" fill="none" stroke="#0284c7" stroke-width="1.25" class="sig" style="--d:0.45s"/><path d="M667,32 Q676,42 667,52" fill="none" stroke="#db2777" stroke-width="1.25" class="sig" style="--d:0.45s"/><path d="M522,32 Q512,42 522,52" fill="none" stroke="#0284c7" stroke-width="1.25" class="sig" style="--d:0.9s"/><path d="M678,32 Q688,42 678,52" fill="none" stroke="#db2777" stroke-width="1.25" class="sig" style="--d:0.9s"/>
-<circle r="3.4" fill="#0284c7" filter="url(#glowS)"><animateMotion dur="2.75s" repeatCount="indefinite" path="M600,24.9 Q480,36 270,84"/></circle><circle r="3.4" fill="#db2777" filter="url(#glowS)"><animateMotion dur="2.75s" repeatCount="indefinite" begin="-1.37s" path="M600,24.9 Q720,36 930,84"/></circle>
+<circle r="3.4" fill="#db2777" filter="url(#glowS)"><animateMotion dur="2.75s" repeatCount="indefinite" path="M600,24.9 Q420,34 204,84"/></circle><circle r="3.4" fill="#0284c7" filter="url(#glowS)"><animateMotion dur="2.75s" repeatCount="indefinite" begin="-0.9s" path="M600,24.9 L600,84"/></circle><circle r="3.4" fill="#6d28d9" filter="url(#glowS)"><animateMotion dur="2.75s" repeatCount="indefinite" begin="-1.8s" path="M600,24.9 Q780,34 996,84"/></circle>
 <g class="sat-bob"><g transform="translate(592,40.3)"><g class="wing-l"><polygon points="-28.6,-8.4 -6.4,4.4 -6.4,2.4 -28.6,-10.5" fill="#c9d9f3" stroke="#0284c7" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/><polygon points="-6.4,4.4 6.4,-3 6.4,-5.1 -6.4,2.4" fill="#92a9cf" stroke="#0284c7" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/><polygon points="-15.8,-17.9 6.4,-5.1 -6.4,2.4 -28.6,-10.5" fill="#0284c7" stroke="#0284c7" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/></g></g><g transform="translate(608,49.5)"><g class="wing-r"><polygon points="-6.4,4.4 15.8,17.2 15.8,15.2 -6.4,2.4" fill="#c9d9f3" stroke="#6d28d9" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/><polygon points="15.8,17.2 28.6,9.8 28.6,7.8 15.8,15.2" fill="#92a9cf" stroke="#6d28d9" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/><polygon points="6.4,-5.1 28.6,7.8 15.8,15.2 -6.4,2.4" fill="#6d28d9" stroke="#6d28d9" stroke-width="0.55" stroke-linejoin="round" opacity="0.92"/></g></g><polygon points="584.1,51.7 600,60.9 600,46.8 584.1,37.6" fill="#c9d9f3" stroke="#5a74a1" stroke-width="0.55" stroke-linejoin="round"/><polygon points="600,60.9 615.9,51.7 615.9,37.6 600,46.8" fill="#92a9cf" stroke="#5a74a1" stroke-width="0.55" stroke-linejoin="round"/><polygon points="600,28.5 615.9,37.6 600,46.8 584.1,37.6" fill="#baddf1" stroke="#5a74a1" stroke-width="0.55" stroke-linejoin="round"/><polyline points="584.1,37.6 600,28.5 615.9,37.6" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><line x1="600" y1="60.9" x2="600" y2="46.8" stroke="#0284c7" stroke-width="0.55" stroke-linecap="round" opacity="0.41"/><line x1="600" y1="37.6" x2="600" y2="26" stroke="#db2777" stroke-width="1.2" stroke-linecap="round"/><g transform="translate(600,24.9)"><circle cx="0" cy="0" r="2.9" fill="#db2777" filter="url(#glowS)" class="dish-flash"/></g></g>
 <text x="1172" y="46" text-anchor="end" font-size="10.2" letter-spacing="1.2" fill="#2d3c52" class="mono">BACKEND &#183; AI/ML &#183; DEVOPS</text>
 <rect width="1200" height="84" rx="12" filter="url(#grain)" pointer-events="none"/>

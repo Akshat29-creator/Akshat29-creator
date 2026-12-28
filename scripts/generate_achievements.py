@@ -240,6 +240,8 @@ def build_styles() -> str:
     100% {{ opacity: 0; transform: scale(1.9); }}
   }}
 
+  .border-scan {{ stroke-dasharray: 96 1050; animation: bScan 6.5s linear var(--bd, 0s) infinite; }}
+  @keyframes bScan {{ from {{ stroke-dashoffset: 1146; }} to {{ stroke-dashoffset: 0; }} }}
   @media (prefers-reduced-motion: reduce) {{
     *, *::before, *::after {{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }}
     .tr-drop {{ opacity: 1 !important; transform: none !important; }}
@@ -278,6 +280,7 @@ def generate_svg(mode: str, mobile: bool) -> str:
             accent = t["colors"][aw["color_key"]]
             parts.append(
                 f'<rect x="{fmt(xl)}" y="{card_y}" width="{fmt(card_w)}" height="{card_h}" rx="10" fill="{t["card_bg"]}" fill-opacity="{t["card_op"]}" stroke="{t["border"]}" stroke-width="1"/>'
+                f'<rect x="{fmt(xl)}" y="{card_y}" width="{fmt(card_w)}" height="{card_h}" rx="10" fill="none" stroke="{accent}" stroke-width="1.5" class="border-scan" style="--bd:{fmt(-i * 2.1, 1)}s" opacity="0.85"/>'
                 f'<line x1="{fmt(xl + 14)}" y1="{card_y}" x2="{fmt(xl + card_w - 14)}" y2="{card_y}" stroke="{accent}" stroke-width="2"/>'
                 + render_pedestal(xl + 74, card_y + 132, 22.0, aw, accent, t, -i * 4.0)
                 + f'<text x="{fmt(xl + 146)}" y="{card_y + 52}" font-size="10" letter-spacing="1.6" fill="{accent}" class="mono">{esc(aw["badge"])}</text>'

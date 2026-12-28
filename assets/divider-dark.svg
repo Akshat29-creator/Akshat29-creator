@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="presentation" aria-hidden="true">
+<defs>
+  <linearGradient id="divG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+    <stop offset="28%" stop-color="#00e5ff"/>
+    <stop offset="50%" stop-color="#a78bfa"/>
+    <stop offset="72%" stop-color="#ff2e93"/>
+    <stop offset="100%" stop-color="#ff2e93" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style><![CDATA[
+  .scan { stroke-dasharray: 90 460; animation: sc 4.8s linear infinite; }
+  @keyframes sc { from { stroke-dashoffset: 550; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .scan { animation: none; stroke-dasharray: none; opacity: 0.7; } }
+]]></style>
+<line x1="0" y1="9" x2="1200" y2="9" stroke="#1c335c" stroke-width="1"/>
+<line x1="0" y1="9" x2="1200" y2="9" stroke="url(#divG)" stroke-width="1.6" class="scan"/>
+<polygon points="600.0,4 606.0,9 600.0,14 594.0,9" fill="#00e5ff" opacity="0.92"/>
+<circle cx="572.0" cy="9" r="1.8" fill="#a78bfa" opacity="0.8"/>
+<circle cx="628.0" cy="9" r="1.8" fill="#ff2e93" opacity="0.8"/>
+</svg>

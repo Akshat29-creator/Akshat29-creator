@@ -129,6 +129,8 @@
   }
   .pulse { animation: pl 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes pl { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+  .border-scan { stroke-dasharray: 120 2600; animation: bScan 7.5s linear var(--bd, 0s) infinite; }
+  @keyframes bScan { from { stroke-dashoffset: 2720; } to { stroke-dashoffset: 0; } }
   .seq { animation: sq 2.5s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes sq { 0%, 100% { opacity: 0.45; } 45% { opacity: 1; } }
   .sonar-ping { animation: sp 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -264,6 +266,7 @@
 ]]></style>
 <rect width="600" height="268" rx="12" fill="url(#bg)"/>
 <rect x="0.75" y="0.75" width="598.5" height="266.5" rx="11.5" fill="none" stroke="#224378" stroke-width="1"/>
+<rect x="0.75" y="0.75" width="598.5" height="266.5" rx="11.5" fill="none" stroke="#a78bfa" stroke-width="1.6" class="border-scan" style="--bd:-3.6s" opacity="0.88"/>
 <line x1="20" y1="1.2" x2="480" y2="1.2" stroke="url(#topBar)" stroke-width="2.2"/>
 <rect x="16" y="16" width="200" height="236" rx="9" fill="#040814" stroke="#224378" stroke-width="0.9"/>
 <rect x="16" y="16" width="200" height="236" rx="9" fill="url(#stageGlow)"/>

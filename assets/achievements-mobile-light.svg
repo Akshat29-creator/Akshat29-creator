@@ -59,6 +59,8 @@
     100% { opacity: 0; transform: scale(1.9); }
   }
 
+  .border-scan { stroke-dasharray: 96 1050; animation: bScan 6.5s linear var(--bd, 0s) infinite; }
+  @keyframes bScan { from { stroke-dashoffset: 1146; } to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
     .tr-drop { opacity: 1 !important; transform: none !important; }

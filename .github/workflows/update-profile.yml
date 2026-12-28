@@ -1,0 +1,50 @@
+name: Update Live Profile Telemetry
+
+on:
+  schedule:
+    # Refresh every 6 hours (at :17 past the hour to avoid top-of-hour spikes)
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-telemetry
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live GitHub stats and activity
+        env:
+          # Optional secret GH_PROFILE_TOKEN (read:user) adds private contribution counts;
+          # falls back automatically to the built-in GITHUB_TOKEN for public data.
+          GH_TOKEN: ${{ secrets.GH_PROFILE_TOKEN || github.token }}
+          GH_LOGIN: Akshat29-creator
+        run: python scripts/fetch_github.py
+
+      - name: Regenerate and validate all animated SVGs
+        run: python scripts/build_all.py
+
+      - name: Commit updated telemetry and SVGs if changed
+        run: |
+          if git diff --quiet data/github_live.json assets/; then
+            echo "No telemetry changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github_live.json assets/
+          git commit -m "chore: refresh live GitHub telemetry [skip ci]"
+          git push

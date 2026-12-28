@@ -329,6 +329,20 @@ def build_styles() -> str:
   .cursor-blink {{ animation: blink 1.1s steps(1) infinite; }}
   @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
 
+  /* Typewriter role cycle inside BOOT.SYS (12s loop, always one readable line!) */
+  .role-0 {{ animation: roleSwap 12s steps(1) 0s infinite; }}
+  .role-1 {{ animation: roleSwap 12s steps(1) -9s infinite; }}
+  .role-2 {{ animation: roleSwap 12s steps(1) -6s infinite; }}
+  .role-3 {{ animation: roleSwap 12s steps(1) -3s infinite; }}
+  @keyframes roleSwap {{
+    0%, 24.9% {{ opacity: 1; }}
+    25%, 100% {{ opacity: 0; }}
+  }}
+  .pill-scan {{ stroke-dasharray: 56 460; animation: pillS 5.5s linear infinite; }}
+  @keyframes pillS {{ from {{ stroke-dashoffset: 516; }} to {{ stroke-dashoffset: 0; }} }}
+  .holo-aura {{ animation: auraP 6.5s cubic-bezier(.45,.05,.55,.95) infinite; transform-origin: center; transform-box: fill-box; }}
+  @keyframes auraP {{ 0%, 100% {{ opacity: 0.48; transform: scaleX(0.96); }} 50% {{ opacity: 0.85; transform: scaleX(1.04); }} }}
+
   .pdf-hover {{ animation: pdfBob 4.0s cubic-bezier(.45,.05,.55,.95) infinite; }}
   @keyframes pdfBob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-5px); }} }}
 
@@ -424,6 +438,8 @@ def build_styles() -> str:
     }}
     .mod-floor-1, .mod-floor-2 {{ opacity: 1 !important; transform: none !important; }}
     .shock-1, .shock-2, .cargo-drone, .meteor-1, .meteor-2, .meteor-3 {{ opacity: 0 !important; }}
+    .role-0 {{ opacity: 1 !important; }}
+    .role-1, .role-2, .role-3 {{ opacity: 0 !important; }}
   }}
 ]]></style>"""
 
@@ -480,6 +496,21 @@ def build_backdrop(width: int, height: int, cam: IsoCamera, t: dict[str, Any], r
     for svg_m, mx, my in meteors:
         out.append(f'<g transform="translate({mx},{my})">{svg_m}</g>')
 
+    cb = t["cyan"]
+    vm = t["magenta_bright"]
+    if not mobile:
+        out.append(
+            f'<g opacity="{"0.38" if is_dark else "0.28"}" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M18,52 L18,18 L64,18 M34,18 L48,32 L92,32" stroke="{cb}" stroke-width="1.2"/>'
+            f'<circle cx="92" cy="32" r="2.2" fill="{cb}"/>'
+            f'<path d="M{width - 18},52 L{width - 18},18 L{width - 64},18 M{width - 34},18 L{width - 48},32 L{width - 92},32" stroke="{vm}" stroke-width="1.2"/>'
+            f'<circle cx="{width - 92}" cy="32" r="2.2" fill="{vm}"/>'
+            f'<path d="M18,{height - 52} L18,{height - 18} L64,{height - 18} M34,{height - 18} L48,{height - 32} L84,{height - 32}" stroke="{t["violet"]}" stroke-width="1.2"/>'
+            f'<circle cx="84" cy="{height - 32}" r="2.2" fill="{t["violet"]}"/>'
+            f'<path d="M{width - 18},{height - 52} L{width - 18},{height - 18} L{width - 64},{height - 18} M{width - 34},{height - 18} L{width - 48},{height - 32} L{width - 84},{height - 32}" stroke="{cb}" stroke-width="1.2"/>'
+            f'<circle cx="{width - 84}" cy="{height - 32}" r="2.2" fill="{cb}"/>'
+            f"</g>"
+        )
     return "".join(out)
 
 
@@ -883,9 +914,11 @@ def build_header_static(width: int, t: dict[str, Any], rng: random.Random, mobil
     eyebrow = (
         f'<g>'
         f'<rect x="{fmt(cx - eyebrow_w * 0.5)}" y="{eyebrow_y}" width="{eyebrow_w}" height="{eyebrow_h}" rx="{eyebrow_h // 2}" fill="{t["glass_bg"]}" fill-opacity="{t["glass_bg_op"]}" stroke="{t["glass_stroke"]}" stroke-width="1"/>'
+        f'<rect x="{fmt(cx - eyebrow_w * 0.5)}" y="{eyebrow_y}" width="{eyebrow_w}" height="{eyebrow_h}" rx="{eyebrow_h // 2}" fill="none" stroke="url(#nameGrad)" stroke-width="1.5" class="pill-scan"/>'
         f'<circle cx="{fmt(cx - eyebrow_w * 0.5 + 16)}" cy="{fmt(eyebrow_y + eyebrow_h * 0.5)}" r="3.4" fill="{t["cyan"]}" class="tw1"/>'
         f'<text x="{fmt(cx + 8)}" y="{fmt(eyebrow_y + eyebrow_h * 0.5 + eyebrow_fs * 0.36)}" text-anchor="middle" font-size="{fmt(eyebrow_fs)}" letter-spacing="2.0" fill="{t["text_sub"]}" class="mono">THE AKSHAT ENGINE</text>'
         f"</g>"
+        f'<ellipse cx="{fmt(cx)}" cy="{fmt(94 if mobile else 76)}" rx="{fmt(238 if mobile else 305)}" ry="{fmt(28 if mobile else 30)}" fill="url(#coreHalo)" class="holo-aura"/>'
     )
 
     dots_svg = []
@@ -933,7 +966,10 @@ def build_desktop_side_panels(t: dict[str, Any]) -> str:
   <text x="44" y="219" font-size="10.2" fill="{t['terminal_cmd']}" class="mono">&gt; init akshat_engine</text>
   <text x="44" y="241" font-size="10.2" fill="{t['text_main']}" class="mono">&gt; Chennai &#183; SRM IST KTR</text>
   <text x="44" y="263" font-size="10.2" fill="{t['text_sub']}" class="mono">&gt; B.Tech CSE (&#39;23&#8211;&#39;27)</text>
-  <text x="44" y="285" font-size="10.2" fill="{t['terminal_ok']}" class="mono">&gt; 4 districts online</text>
+  <text x="44" y="285" font-size="10.2" fill="{t['terminal_ok']}" class="mono role-0">&gt; Backend Systems</text>
+  <text x="44" y="285" font-size="10.2" fill="{t['violet_soft'] if t['mode'] == 'dark' else t['violet']}" class="mono role-1" opacity="0">&gt; AI / ML Pipelines</text>
+  <text x="44" y="285" font-size="10.2" fill="{t['cyan']}" class="mono role-2" opacity="0">&gt; Local-First AI Tools</text>
+  <text x="44" y="285" font-size="10.2" fill="{t['magenta_bright']}" class="mono role-3" opacity="0">&gt; Docker &#38; Cloud CI/CD</text>
   <rect x="44" y="295" width="7" height="10" fill="{t['cyan']}" class="cursor-blink"/>
 </g>"""
 
