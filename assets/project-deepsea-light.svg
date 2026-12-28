@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 184" width="1200" height="184" role="img" aria-labelledby="pTitle pDesc">
+<title id="pTitle">Deep-Sea Rescue — SONAR &amp; AI · TEAM OF 2</title>
+<desc id="pDesc">YOLOv8 sonar detection with polar range/bearing mapping and priority triage. Built with Team of 2, YOLOv8, FastAPI, Next.js, WOSC '26. Click to open repository.</desc>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f8fbff"/>
+    <stop offset="100%" stop-color="#eaf1fc"/>
+  </linearGradient>
+  <radialGradient id="stageGlow" cx="50%" cy="55%" r="55%">
+    <stop offset="0%" stop-color="#db2777" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#e4edf9" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="forgeGlow" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stop-color="#db2777"/>
+    <stop offset="55%" stop-color="#d97706"/>
+    <stop offset="100%" stop-color="#d97706" stop-opacity="0.1"/>
+  </linearGradient>
+  <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.50"/>
+    <stop offset="60%" stop-color="#0284c7" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.34"/>
+  </linearGradient>
+  <radialGradient id="sonarCone" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.75"/>
+    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.04"/>
+  </radialGradient>
+  <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#db2777"/>
+    <stop offset="50%" stop-color="#0284c7" stop-opacity="0.65"/>
+    <stop offset="100%" stop-color="#9cb5dc" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glowS" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    <feComponentTransfer in="g"><feFuncA type="linear" slope="0.015"/></feComponentTransfer>
+  </filter>
+</defs>
+
+<style><![CDATA[
+  .mono { font-family: 'JetBrains Mono','Cascadia Code','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .sans { font-family: 'Space Grotesk','Inter','Segoe UI',system-ui,-apple-system,sans-serif; }
+  .stream { stroke-dasharray: 8 14; animation: flow 2.1s linear infinite; }
+  @keyframes flow { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+  .pdf-bob { animation: bob 3.0s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+  .sheet-in { animation: feed 2.7s ease-in-out infinite; }
+  @keyframes feed { 0% { transform: translate(-8px, -8px); opacity: 0; } 35% { opacity: 0.95; } 100% { transform: translate(6px, 4px); opacity: 0; } }
+  .ember { animation: emb 2.2s ease-out infinite; }
+  @keyframes emb { 0% { transform: translateY(0); opacity: 0.95; } 100% { transform: translateY(-16px); opacity: 0; } }
+
+  /* ===== NOTEFORGE LIVING MACHINE (10.0s cycle, transform & opacity only) ===== */
+  .nf-sheet {
+    animation: nfSheetDrop 10s cubic-bezier(.22,.82,.32,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfSheetDrop {
+    0% { opacity: 0; transform: translate(-42px, -12px) rotate(-7deg) scale(0.9); }
+    7% { opacity: 1; transform: translate(-20px, -8px) rotate(-3deg) scale(1); animation-timing-function: cubic-bezier(.36,0,.66,-.45); }
+    12% { transform: translate(-4px, -14px) rotate(0deg) scale(0.96, 1.06); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    19% { opacity: 1; transform: translate(0px, 8px) rotate(2deg) scale(0.84, 0.72); }
+    21%, 100% { opacity: 0; transform: translate(0px, 16px) scale(0.4); }
+  }
+  .nf-foundry {
+    animation: nfSquash 10s ease-out infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfSquash {
+    0%, 18%, 34%, 50%, 68%, 84%, 100% { transform: scale(1, 1); }
+    20%, 70% { transform: scale(1.07, 0.93); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    24%, 74% { transform: scale(0.97, 1.04); animation-timing-function: ease-in-out; }
+    28%, 78% { transform: scale(1.02, 0.99); }
+  }
+  .nf-flare {
+    animation: nfFlare 10s ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes nfFlare {
+    0%, 18%, 30%, 68%, 80%, 100% { opacity: 0; }
+    20%, 70% { opacity: 0.92; }
+  }
+  .nf-spark {
+    animation: nfSpark 10s cubic-bezier(.18,.78,.32,1) var(--d, 0s) infinite;
+    opacity: 0;
+  }
+  @keyframes nfSpark {
+    0%, 18% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+    19.5% { opacity: 1; transform: translate(calc(var(--tx) * 0.25), calc(var(--ty) * 0.4)) scale(1.1); }
+    28% { opacity: 0.85; transform: translate(var(--tx), var(--ty)) scale(0.65); }
+    34% { opacity: 0; transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) + 18px)) scale(0.2); }
+    68% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+    69.5% { opacity: 1; transform: translate(calc(var(--tx) * 0.25), calc(var(--ty) * 0.4)) scale(1.1); }
+    78% { opacity: 0.85; transform: translate(var(--tx), var(--ty)) scale(0.65); }
+    84%, 100% { opacity: 0; transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) + 18px)) scale(0.2); }
+  }
+  .nf-puff {
+    animation: nfPuff 3.2s cubic-bezier(.22,.78,.36,1) var(--d, 0s) infinite;
+  }
+  @keyframes nfPuff {
+    0% { opacity: 0.92; transform: translateY(0px) scale(0.7); }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.3); }
+  }
+  .nf-stage {
+    animation: nfStage 5s cubic-bezier(.2,.85,.3,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfStage {
+    0%, 55%, 100% { opacity: 0.45; transform: scale(1); }
+    15% { opacity: 1; transform: scale(1.75); }
+    32% { opacity: 0.95; transform: scale(1.12); }
+  }
+  .nf-pdf {
+    animation: nfPdfRise 10s cubic-bezier(.18,.88,.32,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfPdfRise {
+    0%, 34% { opacity: 0; transform: translateY(14px) scale(0.35); }
+    42% { opacity: 1; transform: translateY(-7px) scale(1.11); animation-timing-function: ease-in-out; }
+    47% { opacity: 1; transform: translateY(0px) scale(0.97); }
+    52% { opacity: 1; transform: translateY(-3px) scale(1.0); }
+    62% { opacity: 1; transform: translateY(2px) scale(1.0); }
+    74% { opacity: 1; transform: translateY(-4px) scale(1.0); }
+    84% { opacity: 0.92; transform: translateY(-9px) scale(0.98); }
+    92%, 100% { opacity: 0; transform: translateY(-15px) scale(0.85); }
+  }
+  .pulse { animation: pl 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pl { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+  .seq { animation: sq 2.5s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes sq { 0%, 100% { opacity: 0.45; } 45% { opacity: 1; } }
+  .sonar-ping { animation: sp 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes sp { 0% { transform: scale(0.28); opacity: 0.96; } 100% { transform: scale(1.26); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    .nf-sheet, .nf-spark, .nf-flare, .nf-extra, .rp-reject-ring, .rp-approve-ring, .dp-shock, .ds-bubble { opacity: 0 !important; }
+    .nf-keep, .dp-node, .dp-edge, .ds-reticle { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ===== RESEARCHPILOT LIVING MACHINE (12.0s cycle: reject once, then approve!) ===== */
+  .rp-drone { animation: rpBob 4.2s cubic-bezier(.45,.05,.55,.95) var(--d, 0s) infinite; }
+  @keyframes rpBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.8px); } }
+  .rp-reviewer { animation: rpRev 12s cubic-bezier(.22,.82,.32,1) infinite; transform-origin: 0px 0px; }
+  @keyframes rpRev {
+    0%, 28%, 40%, 62%, 100% { transform: translate(0, 0); }
+    31% { transform: translate(-3.5px, 0); }
+    33% { transform: translate(3.5px, 0); }
+    35% { transform: translate(-2.5px, 0); }
+    37% { transform: translate(2px, 0); }
+    67% { transform: translateY(-4px) scale(1.12); }
+    71% { transform: translateY(0px) scale(1); }
+  }
+  .rp-writer { animation: rpWri 12s ease-in-out infinite; transform-origin: 0px 0px; }
+  @keyframes rpWri {
+    0%, 48%, 62%, 100% { transform: scale(1); }
+    52% { transform: scale(1.22); }
+    56% { transform: scale(0.95); }
+    59% { transform: scale(1.06); }
+  }
+  .rp-reject-ring { animation: rpRejR 12s ease-out infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpRejR {
+    0%, 29%, 44%, 100% { opacity: 0; transform: scale(0.6); }
+    32% { opacity: 0.96; transform: scale(1.0); }
+    42% { opacity: 0; transform: scale(1.85); }
+  }
+  .rp-accept-ring { animation: rpAccR 12s ease-out infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpAccR {
+    0%, 65%, 82%, 100% { opacity: 0; transform: scale(0.6); }
+    68% { opacity: 0.98; transform: scale(1.0); }
+    80% { opacity: 0; transform: scale(1.95); }
+  }
+  .rp-approve-ring { animation: rpAppCore 12s cubic-bezier(.16,.88,.3,1) infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpAppCore {
+    0%, 68% { opacity: 0; transform: scale(0.4); }
+    72% { opacity: 0.95; transform: scale(0.75); }
+    88%, 100% { opacity: 0; transform: scale(1.95); }
+  }
+
+  /* ===== DEGREE PLANNER LIVING MACHINE (11.0s prerequisite drop cascade, complete at t=0!) ===== */
+  .dp-node { transform-origin: 0px 0px; }
+  .dp-n0 { animation: dpDrop0 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n1 { animation: dpDrop1 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n2 { animation: dpDrop2 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n3 { animation: dpDrop3 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n4 { animation: dpDrop4 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  @keyframes dpDrop0 {
+    0%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    87% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+    90% { opacity: 1; transform: translateY(-16px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    94% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    97% { transform: translateY(-4px) scale(0.95, 1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes dpDrop1 {
+    0%, 4% { opacity: 0.55; transform: translateY(-22px) scale(0.94, 1.05); }
+    8% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    13% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    17% { transform: translateY(-4px) scale(0.95, 1.05); }
+    21%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop2 {
+    0%, 10% { opacity: 0.55; transform: translateY(-22px) scale(0.94, 1.05); }
+    14% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    19% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    23% { transform: translateY(-4px) scale(0.95, 1.05); }
+    27%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop3 {
+    0%, 24% { opacity: 0.50; transform: translateY(-22px) scale(0.94, 1.05); }
+    28% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    33% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    37% { transform: translateY(-4px) scale(0.95, 1.05); }
+    41%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.50; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop4 {
+    0%, 38% { opacity: 0.48; transform: translateY(-22px) scale(0.92, 1.05); }
+    42% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    47% { transform: translateY(0) scale(1.16, 0.80); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    51% { transform: translateY(-5px) scale(0.95, 1.06); }
+    55%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.48; transform: translateY(-20px) scale(0.92, 1.04); }
+  }
+  .dp-edge { stroke-dasharray: 8 6; }
+  .dp-e0 { animation: dpE 11s ease-out -4.8s infinite, flow 2.2s linear infinite; }
+  .dp-e1 { animation: dpE 11s ease-out -4.3s infinite, flow 2.2s linear infinite; }
+  .dp-e2 { animation: dpE 11s ease-out -3.1s infinite, flow 2.2s linear infinite; }
+  .dp-e3 { animation: dpE 11s ease-out -2.7s infinite, flow 2.2s linear infinite; }
+  .dp-e4 { animation: dpE 11s ease-out -1.4s infinite, flow 2.2s linear infinite; }
+  @keyframes dpE { 0%, 82% { opacity: 0.96; } 90%, 100% { opacity: 0.22; } }
+  .dp-shock { animation: dpShock 11s cubic-bezier(.16,.88,.3,1) -6.2s infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes dpShock {
+    0%, 46.5% { opacity: 0; transform: scale(0.45); }
+    48% { opacity: 0.96; transform: scale(0.75); }
+    60%, 100% { opacity: 0; transform: scale(2.1); }
+  }
+
+  /* ===== DEEP-SEA LIVING MACHINE (10.0s bubbles + reticle target lock) ===== */
+  .ds-bubble { animation: dsRise 10s cubic-bezier(.25,.7,.4,1) var(--d, 0s) infinite; opacity: 0; }
+  @keyframes dsRise {
+    0% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
+    12% { opacity: 0.85; transform: translate(-3px, -10px) scale(0.95); }
+    36% { opacity: 0.78; transform: translate(4px, -28px) scale(1.05); }
+    62% { opacity: 0.55; transform: translate(-3px, -46px) scale(1.1); }
+    78%, 100% { opacity: 0; transform: translate(2px, -58px) scale(1.15); }
+  }
+  .ds-reticle { animation: dsLock 10s cubic-bezier(.18,.88,.32,1) infinite; transform-origin: 0px 0px; }
+  @keyframes dsLock {
+    0%, 10% { opacity: 0.42; transform: scale(1.85) rotate(45deg); }
+    20% { opacity: 1; transform: scale(0.88) rotate(-4deg); }
+    25% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+    72% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+    82%, 100% { opacity: 0.42; transform: scale(1.85) rotate(45deg); }
+  }
+  .ds-blip { animation: dsBlip 10s ease-out infinite; }
+  @keyframes dsBlip {
+    0%, 16%, 78%, 100% { opacity: 0.65; }
+    20%, 40%, 60% { opacity: 1; }
+  }
+]]></style>
+<rect width="1200" height="184" rx="12" fill="url(#bg)"/>
+<rect x="0.75" y="0.75" width="1198.5" height="182.5" rx="11.5" fill="none" stroke="#9cb5dc" stroke-width="1"/>
+<line x1="20" y1="1.2" x2="1080" y2="1.2" stroke="url(#topBar)" stroke-width="2.2"/>
+<rect x="14" y="14" width="286" height="156" rx="9" fill="#e4edf9" stroke="#9cb5dc" stroke-width="0.9"/>
+<rect x="14" y="14" width="286" height="156" rx="9" fill="url(#stageGlow)"/>
+<polygon points="65.4,118.5 169.3,178.5 169.3,170.9 65.4,110.9" fill="#c5d6f0" stroke="#0284c7" stroke-width="0.8" stroke-linejoin="round"/><polygon points="169.3,178.5 248.6,132.7 248.6,125.1 169.3,170.9" fill="#9cb2d6" stroke="#0284c7" stroke-width="0.8" stroke-linejoin="round"/><polygon points="144.7,65.1 248.6,125.1 169.3,170.9 65.4,110.9" fill="#c4e0f3" stroke="#0284c7" stroke-width="0.8" stroke-linejoin="round"/><polyline points="65.4,110.9 144.7,65.1 248.6,125.1" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/><line x1="169.3" y1="178.5" x2="169.3" y2="170.9" stroke="#0284c7" stroke-width="0.55" stroke-linecap="round" opacity="0.38"/><ellipse cx="157" cy="117.1" rx="45.9" ry="26.5" fill="#9ccbe9" stroke="#0284c7" stroke-width="1.35"/><ellipse cx="157" cy="117.1" rx="31.2" ry="18" fill="none" stroke="#0284c7" stroke-width="0.65" opacity="0.48"/><ellipse cx="157" cy="117.1" rx="18.4" ry="10.6" fill="none" stroke="#0284c7" stroke-width="0.65" opacity="0.48"/><g transform="translate(157,117.1) scale(1,0.577)"><g><path d="M0,0 L40.4,-12 A40.4,40.4 0 0 1 28.5,28.5 Z" fill="url(#sonarCone)" opacity="0.78"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/></g></g><ellipse cx="157" cy="117.1" rx="35.8" ry="20.7" fill="none" stroke="#0284c7" stroke-width="1.2" class="sonar-ping"/><path d="M114.8,117.1A42.2,41.3 0 0 1 199.2,117.1A42.2,24.4 0 0 1 114.8,117.1Z" fill="url(#domeGrad)" stroke="#0284c7" stroke-width="1.15" opacity="0.92"/><path d="M157,75.8 Q129.6,101.1 136.7,134.2" fill="none" stroke="#0284c7" stroke-width="0.7" opacity="0.54"/><path d="M157,75.8 Q157,101.1 157,138.9" fill="none" stroke="#0284c7" stroke-width="0.7" opacity="0.54"/><path d="M157,75.8 Q184.4,101.1 177.3,134.2" fill="none" stroke="#0284c7" stroke-width="0.7" opacity="0.54"/><g transform="translate(120.2,102.2)"><circle cx="0" cy="0" r="2.2" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:0s"/></g><g transform="translate(150.4,93.5)"><circle cx="0" cy="0" r="3" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:-1.6s"/></g><g transform="translate(165.5,139.3)"><circle cx="0" cy="0" r="2.4" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:-3.2s"/></g><g transform="translate(197.6,127.3)"><circle cx="0" cy="0" r="2.8" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:-4.8s"/></g><g transform="translate(123,124.5)"><circle cx="0" cy="0" r="2" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:-6.2s"/></g><g transform="translate(192.9,108.2)"><circle cx="0" cy="0" r="2.6" fill="none" stroke="#0284c7" stroke-width="1.1" class="ds-bubble" style="--d:-7.8s"/></g><g transform="translate(171.5,116.1)"><circle cx="0" cy="0" r="3.4" fill="#db2777" filter="url(#glowS)" class="ds-blip"/><circle cx="0" cy="0" r="8.2" fill="none" stroke="#db2777" stroke-width="1.0" class="sonar-ping"/><g class="ds-reticle"><path d="M-11,-5 L-11,-11 L-5,-11 M5,-11 L11,-11 L11,-5 M11,5 L11,11 L5,11 M-5,11 L-11,11 L-11,5" fill="none" stroke="#db2777" stroke-width="1.5" stroke-linecap="round"/><line x1="-13" y1="0" x2="-7" y2="0" stroke="#db2777" stroke-width="1.0"/><line x1="7" y1="0" x2="13" y2="0" stroke="#db2777" stroke-width="1.0"/><line x1="0" y1="-13" x2="0" y2="-7" stroke="#db2777" stroke-width="1.0"/><line x1="0" y1="7" x2="0" y2="13" stroke="#db2777" stroke-width="1.0"/></g></g>
+<circle cx="328" cy="40" r="3.4" fill="#db2777" filter="url(#glowS)"/><text x="339" y="44" font-size="10.2" letter-spacing="1.6" fill="#db2777" class="mono">SONAR &amp; AI · TEAM OF 2</text><text x="324" y="78" font-size="25" font-weight="700" letter-spacing="-0.2" fill="#0f172a" class="sans">Deep-Sea Rescue</text><text x="324" y="109" font-size="14.2" fill="#2d3c52" class="sans">YOLOv8 sonar detection with polar range/bearing mapping and priority triage.</text><rect x="324" y="128" width="73.1" height="25" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="360.5" y="144.1" text-anchor="middle" font-size="10.2" fill="#2d3c52" class="mono">Team of 2</text><rect x="404.1" y="128" width="54.7" height="25" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="431.4" y="144.1" text-anchor="middle" font-size="10.2" fill="#2d3c52" class="mono">YOLOv8</text><rect x="465.8" y="128" width="60.8" height="25" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="496.2" y="144.1" text-anchor="middle" font-size="10.2" fill="#2d3c52" class="mono">FastAPI</text><rect x="533.6" y="128" width="60.8" height="25" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="564.1" y="144.1" text-anchor="middle" font-size="10.2" fill="#2d3c52" class="mono">Next.js</text><rect x="601.5" y="128" width="67" height="25" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="635" y="144.1" text-anchor="middle" font-size="10.2" fill="#2d3c52" class="mono">WOSC &#x27;26</text><rect x="1044" y="70" width="128" height="38" rx="19" fill="#edf3fc" stroke="#db2777" stroke-width="1.35"/><text x="1108" y="93.5" text-anchor="middle" font-size="11.2" font-weight="600" letter-spacing="0.8" fill="#0f172a" class="mono">VIEW REPO &#8599;</text>
+<rect width="1200" height="184" rx="12" filter="url(#grain)" pointer-events="none"/>
+</svg>

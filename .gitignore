@@ -1,0 +1,21 @@
+# Private source materials (resumes, contact details, drafts) — NEVER commit
+_private/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node / Build outputs
+node_modules/
+dist/
+.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

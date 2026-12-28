@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 268" width="600" height="268" role="img" aria-labelledby="pTitle pDesc">
+<title id="pTitle">ResearchPilot AI — AUTONOMOUS MULTI-AGENT PLATFORM</title>
+<desc id="pDesc">Five LangGraph agents run hybrid RAG and an adversarial loop for cited reports. Built with LangGraph, Next.js 14, FastAPI, pgvector, OTel. Click to open repository.</desc>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f8fbff"/>
+    <stop offset="100%" stop-color="#eaf1fc"/>
+  </linearGradient>
+  <radialGradient id="stageGlow" cx="50%" cy="55%" r="55%">
+    <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#e4edf9" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="forgeGlow" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stop-color="#db2777"/>
+    <stop offset="55%" stop-color="#d97706"/>
+    <stop offset="100%" stop-color="#d97706" stop-opacity="0.1"/>
+  </linearGradient>
+  <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.50"/>
+    <stop offset="60%" stop-color="#0284c7" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.34"/>
+  </linearGradient>
+  <radialGradient id="sonarCone" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.75"/>
+    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.04"/>
+  </radialGradient>
+  <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#6d28d9"/>
+    <stop offset="50%" stop-color="#0284c7" stop-opacity="0.65"/>
+    <stop offset="100%" stop-color="#9cb5dc" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glowS" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    <feComponentTransfer in="g"><feFuncA type="linear" slope="0.015"/></feComponentTransfer>
+  </filter>
+</defs>
+
+<style><![CDATA[
+  .mono { font-family: 'JetBrains Mono','Cascadia Code','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .sans { font-family: 'Space Grotesk','Inter','Segoe UI',system-ui,-apple-system,sans-serif; }
+  .stream { stroke-dasharray: 8 14; animation: flow 2.1s linear infinite; }
+  @keyframes flow { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+  .pdf-bob { animation: bob 3.0s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+  .sheet-in { animation: feed 2.7s ease-in-out infinite; }
+  @keyframes feed { 0% { transform: translate(-8px, -8px); opacity: 0; } 35% { opacity: 0.95; } 100% { transform: translate(6px, 4px); opacity: 0; } }
+  .ember { animation: emb 2.2s ease-out infinite; }
+  @keyframes emb { 0% { transform: translateY(0); opacity: 0.95; } 100% { transform: translateY(-16px); opacity: 0; } }
+
+  /* ===== NOTEFORGE LIVING MACHINE (10.0s cycle, transform & opacity only) ===== */
+  .nf-sheet {
+    animation: nfSheetDrop 10s cubic-bezier(.22,.82,.32,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfSheetDrop {
+    0% { opacity: 0; transform: translate(-42px, -12px) rotate(-7deg) scale(0.9); }
+    7% { opacity: 1; transform: translate(-20px, -8px) rotate(-3deg) scale(1); animation-timing-function: cubic-bezier(.36,0,.66,-.45); }
+    12% { transform: translate(-4px, -14px) rotate(0deg) scale(0.96, 1.06); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    19% { opacity: 1; transform: translate(0px, 8px) rotate(2deg) scale(0.84, 0.72); }
+    21%, 100% { opacity: 0; transform: translate(0px, 16px) scale(0.4); }
+  }
+  .nf-foundry {
+    animation: nfSquash 10s ease-out infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfSquash {
+    0%, 18%, 34%, 50%, 68%, 84%, 100% { transform: scale(1, 1); }
+    20%, 70% { transform: scale(1.07, 0.93); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    24%, 74% { transform: scale(0.97, 1.04); animation-timing-function: ease-in-out; }
+    28%, 78% { transform: scale(1.02, 0.99); }
+  }
+  .nf-flare {
+    animation: nfFlare 10s ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes nfFlare {
+    0%, 18%, 30%, 68%, 80%, 100% { opacity: 0; }
+    20%, 70% { opacity: 0.92; }
+  }
+  .nf-spark {
+    animation: nfSpark 10s cubic-bezier(.18,.78,.32,1) var(--d, 0s) infinite;
+    opacity: 0;
+  }
+  @keyframes nfSpark {
+    0%, 18% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+    19.5% { opacity: 1; transform: translate(calc(var(--tx) * 0.25), calc(var(--ty) * 0.4)) scale(1.1); }
+    28% { opacity: 0.85; transform: translate(var(--tx), var(--ty)) scale(0.65); }
+    34% { opacity: 0; transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) + 18px)) scale(0.2); }
+    68% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+    69.5% { opacity: 1; transform: translate(calc(var(--tx) * 0.25), calc(var(--ty) * 0.4)) scale(1.1); }
+    78% { opacity: 0.85; transform: translate(var(--tx), var(--ty)) scale(0.65); }
+    84%, 100% { opacity: 0; transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) + 18px)) scale(0.2); }
+  }
+  .nf-puff {
+    animation: nfPuff 3.2s cubic-bezier(.22,.78,.36,1) var(--d, 0s) infinite;
+  }
+  @keyframes nfPuff {
+    0% { opacity: 0.92; transform: translateY(0px) scale(0.7); }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.3); }
+  }
+  .nf-stage {
+    animation: nfStage 5s cubic-bezier(.2,.85,.3,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfStage {
+    0%, 55%, 100% { opacity: 0.45; transform: scale(1); }
+    15% { opacity: 1; transform: scale(1.75); }
+    32% { opacity: 0.95; transform: scale(1.12); }
+  }
+  .nf-pdf {
+    animation: nfPdfRise 10s cubic-bezier(.18,.88,.32,1) var(--d, 0s) infinite;
+    transform-origin: 0px 0px;
+  }
+  @keyframes nfPdfRise {
+    0%, 34% { opacity: 0; transform: translateY(14px) scale(0.35); }
+    42% { opacity: 1; transform: translateY(-7px) scale(1.11); animation-timing-function: ease-in-out; }
+    47% { opacity: 1; transform: translateY(0px) scale(0.97); }
+    52% { opacity: 1; transform: translateY(-3px) scale(1.0); }
+    62% { opacity: 1; transform: translateY(2px) scale(1.0); }
+    74% { opacity: 1; transform: translateY(-4px) scale(1.0); }
+    84% { opacity: 0.92; transform: translateY(-9px) scale(0.98); }
+    92%, 100% { opacity: 0; transform: translateY(-15px) scale(0.85); }
+  }
+  .pulse { animation: pl 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pl { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+  .seq { animation: sq 2.5s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes sq { 0%, 100% { opacity: 0.45; } 45% { opacity: 1; } }
+  .sonar-ping { animation: sp 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes sp { 0% { transform: scale(0.28); opacity: 0.96; } 100% { transform: scale(1.26); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    .nf-sheet, .nf-spark, .nf-flare, .nf-extra, .rp-reject-ring, .rp-approve-ring, .dp-shock, .ds-bubble { opacity: 0 !important; }
+    .nf-keep, .dp-node, .dp-edge, .ds-reticle { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ===== RESEARCHPILOT LIVING MACHINE (12.0s cycle: reject once, then approve!) ===== */
+  .rp-drone { animation: rpBob 4.2s cubic-bezier(.45,.05,.55,.95) var(--d, 0s) infinite; }
+  @keyframes rpBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.8px); } }
+  .rp-reviewer { animation: rpRev 12s cubic-bezier(.22,.82,.32,1) infinite; transform-origin: 0px 0px; }
+  @keyframes rpRev {
+    0%, 28%, 40%, 62%, 100% { transform: translate(0, 0); }
+    31% { transform: translate(-3.5px, 0); }
+    33% { transform: translate(3.5px, 0); }
+    35% { transform: translate(-2.5px, 0); }
+    37% { transform: translate(2px, 0); }
+    67% { transform: translateY(-4px) scale(1.12); }
+    71% { transform: translateY(0px) scale(1); }
+  }
+  .rp-writer { animation: rpWri 12s ease-in-out infinite; transform-origin: 0px 0px; }
+  @keyframes rpWri {
+    0%, 48%, 62%, 100% { transform: scale(1); }
+    52% { transform: scale(1.22); }
+    56% { transform: scale(0.95); }
+    59% { transform: scale(1.06); }
+  }
+  .rp-reject-ring { animation: rpRejR 12s ease-out infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpRejR {
+    0%, 29%, 44%, 100% { opacity: 0; transform: scale(0.6); }
+    32% { opacity: 0.96; transform: scale(1.0); }
+    42% { opacity: 0; transform: scale(1.85); }
+  }
+  .rp-accept-ring { animation: rpAccR 12s ease-out infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpAccR {
+    0%, 65%, 82%, 100% { opacity: 0; transform: scale(0.6); }
+    68% { opacity: 0.98; transform: scale(1.0); }
+    80% { opacity: 0; transform: scale(1.95); }
+  }
+  .rp-approve-ring { animation: rpAppCore 12s cubic-bezier(.16,.88,.3,1) infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes rpAppCore {
+    0%, 68% { opacity: 0; transform: scale(0.4); }
+    72% { opacity: 0.95; transform: scale(0.75); }
+    88%, 100% { opacity: 0; transform: scale(1.95); }
+  }
+
+  /* ===== DEGREE PLANNER LIVING MACHINE (11.0s prerequisite drop cascade, complete at t=0!) ===== */
+  .dp-node { transform-origin: 0px 0px; }
+  .dp-n0 { animation: dpDrop0 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n1 { animation: dpDrop1 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n2 { animation: dpDrop2 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n3 { animation: dpDrop3 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  .dp-n4 { animation: dpDrop4 11s cubic-bezier(.2,.82,.32,1) -6.2s infinite; }
+  @keyframes dpDrop0 {
+    0%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    87% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+    90% { opacity: 1; transform: translateY(-16px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    94% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    97% { transform: translateY(-4px) scale(0.95, 1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes dpDrop1 {
+    0%, 4% { opacity: 0.55; transform: translateY(-22px) scale(0.94, 1.05); }
+    8% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    13% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    17% { transform: translateY(-4px) scale(0.95, 1.05); }
+    21%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop2 {
+    0%, 10% { opacity: 0.55; transform: translateY(-22px) scale(0.94, 1.05); }
+    14% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    19% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    23% { transform: translateY(-4px) scale(0.95, 1.05); }
+    27%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.55; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop3 {
+    0%, 24% { opacity: 0.50; transform: translateY(-22px) scale(0.94, 1.05); }
+    28% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    33% { transform: translateY(0) scale(1.15, 0.82); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    37% { transform: translateY(-4px) scale(0.95, 1.05); }
+    41%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.50; transform: translateY(-20px) scale(0.94, 1.04); }
+  }
+  @keyframes dpDrop4 {
+    0%, 38% { opacity: 0.48; transform: translateY(-22px) scale(0.92, 1.05); }
+    42% { opacity: 1; transform: translateY(-18px) scale(1); animation-timing-function: cubic-bezier(.55,0,.92,.55); }
+    47% { transform: translateY(0) scale(1.16, 0.80); animation-timing-function: cubic-bezier(.18,.88,.32,1); }
+    51% { transform: translateY(-5px) scale(0.95, 1.06); }
+    55%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    89%, 100% { opacity: 0.48; transform: translateY(-20px) scale(0.92, 1.04); }
+  }
+  .dp-edge { stroke-dasharray: 8 6; }
+  .dp-e0 { animation: dpE 11s ease-out -4.8s infinite, flow 2.2s linear infinite; }
+  .dp-e1 { animation: dpE 11s ease-out -4.3s infinite, flow 2.2s linear infinite; }
+  .dp-e2 { animation: dpE 11s ease-out -3.1s infinite, flow 2.2s linear infinite; }
+  .dp-e3 { animation: dpE 11s ease-out -2.7s infinite, flow 2.2s linear infinite; }
+  .dp-e4 { animation: dpE 11s ease-out -1.4s infinite, flow 2.2s linear infinite; }
+  @keyframes dpE { 0%, 82% { opacity: 0.96; } 90%, 100% { opacity: 0.22; } }
+  .dp-shock { animation: dpShock 11s cubic-bezier(.16,.88,.3,1) -6.2s infinite; transform-origin: 0px 0px; opacity: 0; }
+  @keyframes dpShock {
+    0%, 46.5% { opacity: 0; transform: scale(0.45); }
+    48% { opacity: 0.96; transform: scale(0.75); }
+    60%, 100% { opacity: 0; transform: scale(2.1); }
+  }
+
+  /* ===== DEEP-SEA LIVING MACHINE (10.0s bubbles + reticle target lock) ===== */
+  .ds-bubble { animation: dsRise 10s cubic-bezier(.25,.7,.4,1) var(--d, 0s) infinite; opacity: 0; }
+  @keyframes dsRise {
+    0% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
+    12% { opacity: 0.85; transform: translate(-3px, -10px) scale(0.95); }
+    36% { opacity: 0.78; transform: translate(4px, -28px) scale(1.05); }
+    62% { opacity: 0.55; transform: translate(-3px, -46px) scale(1.1); }
+    78%, 100% { opacity: 0; transform: translate(2px, -58px) scale(1.15); }
+  }
+  .ds-reticle { animation: dsLock 10s cubic-bezier(.18,.88,.32,1) infinite; transform-origin: 0px 0px; }
+  @keyframes dsLock {
+    0%, 10% { opacity: 0.42; transform: scale(1.85) rotate(45deg); }
+    20% { opacity: 1; transform: scale(0.88) rotate(-4deg); }
+    25% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+    72% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+    82%, 100% { opacity: 0.42; transform: scale(1.85) rotate(45deg); }
+  }
+  .ds-blip { animation: dsBlip 10s ease-out infinite; }
+  @keyframes dsBlip {
+    0%, 16%, 78%, 100% { opacity: 0.65; }
+    20%, 40%, 60% { opacity: 1; }
+  }
+]]></style>
+<rect width="600" height="268" rx="12" fill="url(#bg)"/>
+<rect x="0.75" y="0.75" width="598.5" height="266.5" rx="11.5" fill="none" stroke="#9cb5dc" stroke-width="1"/>
+<line x1="20" y1="1.2" x2="480" y2="1.2" stroke="url(#topBar)" stroke-width="2.2"/>
+<rect x="16" y="16" width="200" height="236" rx="9" fill="#e4edf9" stroke="#9cb5dc" stroke-width="0.9"/>
+<rect x="16" y="16" width="200" height="236" rx="9" fill="url(#stageGlow)"/>
+<polygon points="26,171.9 132.5,233.4 132.5,225.9 26,164.5" fill="#c5d6f0" stroke="#6d28d9" stroke-width="0.8" stroke-linejoin="round"/><polygon points="132.5,233.4 206,191 206,183.5 132.5,225.9" fill="#9cb2d6" stroke="#6d28d9" stroke-width="0.8" stroke-linejoin="round"/><polygon points="99.5,122.1 206,183.5 132.5,225.9 26,164.5" fill="#dcd7f8" stroke="#6d28d9" stroke-width="0.8" stroke-linejoin="round"/><polyline points="26,164.5 99.5,122.1 206,183.5" fill="none" stroke="#6d28d9" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/><line x1="132.5" y1="233.4" x2="132.5" y2="225.9" stroke="#6d28d9" stroke-width="0.55" stroke-linecap="round" opacity="0.37"/><polyline points="64.6,139 64.9,135.9 65.7,132.8 67.1,129.8 69,126.9 71.5,124.2 74.4,121.6 77.8,119.2 81.6,117 85.8,115 90.3,113.3 95.1,111.9 100.1,110.8 105.3,110 110.6,109.5 116,109.3 121.4,109.5 126.7,110 131.9,110.8 136.9,111.9 141.7,113.3 146.2,115 150.4,117 154.2,119.2 157.6,121.6 160.5,124.2 163,126.9 164.9,129.8 166.3,132.8 167.1,135.9 167.4,139" fill="none" stroke="#6d28d9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/><path d="M93.2,143.3L93.2,174A22.8,13.2 0 0 0 138.8,174L138.8,143.3Z" fill="#b4afed" stroke="#5a73a1" stroke-width="0.55"/><path d="M116,156.5L116,187.2A22.8,13.2 0 0 0 138.8,174L138.8,143.3A22.8,13.2 0 0 1 116,156.5Z" fill="#8c96d0" opacity="0.65"/><ellipse cx="116" cy="143.3" rx="22.8" ry="13.2" fill="#c9b3f2" stroke="#5a73a1" stroke-width="0.55"/><polyline points="139.1,156 138.9,157.9 138.2,159.7 137,161.5 135.4,163.2 133.5,164.7 131.1,166.1 128.5,167.2 125.6,168.1 122.5,168.8 119.3,169.2 116,169.3 112.7,169.2 109.5,168.8 106.4,168.1 103.5,167.2 100.9,166.1 98.5,164.7 96.6,163.2 95,161.5 93.8,159.7 93.1,157.9 92.9,156" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/><path d="M102,119.9L102,143.3A14,8.1 0 0 0 130,143.3L130,119.9Z" fill="#aca0eb" stroke="#6d28d9" stroke-width="0.55"/><path d="M116,128L116,151.4A14,8.1 0 0 0 130,143.3L130,119.9A14,8.1 0 0 1 116,128Z" fill="#8b8fd1" opacity="0.65"/><ellipse cx="116" cy="119.9" rx="14" ry="8.1" fill="#96cbe9" stroke="#6d28d9" stroke-width="0.55"/><path d="M109.2,109.3L109.2,119.9A6.8,3.9 0 0 0 122.8,119.9L122.8,109.3Z" fill="#0284c7" stroke="#0284c7" stroke-width="0.55"/><path d="M116,113.2L116,123.8A6.8,3.9 0 0 0 122.8,119.9L122.8,109.3A6.8,3.9 0 0 1 116,113.2Z" fill="#6d28d9" opacity="0.65"/><ellipse cx="116" cy="109.3" rx="6.8" ry="3.9" fill="#8dc8e6" stroke="#0284c7" stroke-width="0.55"/><line x1="116" y1="109.3" x2="116" y2="98.7" stroke="#0284c7" stroke-width="1.2" stroke-linecap="round"/><circle cx="116" cy="98.7" r="3.4" fill="#0284c7" filter="url(#glowS)" class="pulse"/><polyline points="167.4,139 167.1,142.1 166.3,145.2 164.9,148.2 163,151.1 160.5,153.9 157.6,156.5 154.2,158.9 150.4,161.1 146.2,163 141.7,164.7 136.9,166.1 131.9,167.2 126.7,168.1 121.4,168.5 116,168.7 110.6,168.5 105.3,168.1 100.1,167.2 95.1,166.1 90.3,164.7 85.8,163 81.6,161.1 77.8,158.9 74.4,156.5 71.5,153.9 69,151.1 67.1,148.2 65.7,145.2 64.9,142.1 64.6,139" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><g transform="translate(116,139)"><ellipse cx="0" cy="0" rx="35.1" ry="20.2" fill="none" stroke="#059669" stroke-width="2.4" class="rp-approve-ring"/></g><g transform="translate(116,109.3)"><g class="rp-drone" style="--d:0s"><polygon points="0,-5 8,0 0,5 -8,0" fill="#f8fbff" stroke="#0284c7" stroke-width="1.4"/><circle cx="0" cy="0" r="2.8" fill="#0284c7" filter="url(#glowS)"/></g></g><g transform="translate(164.9,129.8)"><g class="rp-drone" style="--d:0.4s"><polygon points="0,-5 8,0 0,5 -8,0" fill="#f8fbff" stroke="#0369a1" stroke-width="1.4"/><circle cx="0" cy="0" r="2.8" fill="#0369a1" filter="url(#glowS)"/></g></g><g transform="translate(146.2,163)"><g class="rp-drone" style="--d:0.8s"><polygon points="0,-5 8,0 0,5 -8,0" fill="#f8fbff" stroke="#6d28d9" stroke-width="1.4"/><circle cx="0" cy="0" r="2.8" fill="#6d28d9" filter="url(#glowS)"/></g></g><g transform="translate(85.8,163)"><g class="rp-writer" style="--d:1.2s"><polygon points="0,-5 8,0 0,5 -8,0" fill="#f8fbff" stroke="#d97706" stroke-width="1.4"/><circle cx="0" cy="0" r="2.8" fill="#d97706" filter="url(#glowS)"/></g></g><g transform="translate(67.1,129.8)"><g class="rp-reviewer" style="--d:1.6s"><circle cx="0" cy="0" r="8.2" fill="none" stroke="#db2777" stroke-width="1.6" class="rp-reject-ring"/><circle cx="0" cy="0" r="8.2" fill="none" stroke="#059669" stroke-width="1.8" class="rp-accept-ring"/><polygon points="0,-5 8,0 0,5 -8,0" fill="#f8fbff" stroke="#db2777" stroke-width="1.4"/><circle cx="0" cy="0" r="2.8" fill="#db2777" filter="url(#glowS)"/></g></g><circle r="4.0" fill="#0284c7" filter="url(#glowS)" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.29;0.31;1" dur="12s" repeatCount="indefinite"/><animateMotion dur="12s" repeatCount="indefinite" path="M116,109.3L164.9,129.8L146.2,163L85.8,163L67.1,129.8" keyPoints="0;1;1" keyTimes="0;0.30;1" calcMode="linear"/></circle><circle r="4.4" fill="#db2777" filter="url(#glowS)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.36;0.48;0.50;1" dur="12s" repeatCount="indefinite"/><animateMotion dur="12s" repeatCount="indefinite" path="M67.1,129.8Q76.4,160.4 85.8,163" keyPoints="0;0;1;1" keyTimes="0;0.35;0.49;1" calcMode="linear"/></circle><circle r="4.0" fill="#d97706" filter="url(#glowS)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.51;0.53;0.63;0.65;1" dur="12s" repeatCount="indefinite"/><animateMotion dur="12s" repeatCount="indefinite" path="M85.8,163L67.1,129.8" keyPoints="0;0;1;1" keyTimes="0;0.52;0.64;1" calcMode="linear"/></circle><circle r="4.4" fill="#059669" filter="url(#glowS)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.67;0.69;0.88;0.91;1" dur="12s" repeatCount="indefinite"/><animateMotion dur="12s" repeatCount="indefinite" path="M67.1,129.8L116,98.7" keyPoints="0;0;1;1" keyTimes="0;0.68;0.88;1" calcMode="linear"/></circle>
+<circle cx="240" cy="40" r="4.0" fill="#6d28d9" filter="url(#glowS)"/><text x="251" y="44.5" font-size="12.2" letter-spacing="1.1" fill="#6d28d9" class="mono">MULTI-AGENT AI</text><text x="236" y="78" font-size="25" font-weight="700" fill="#0f172a" class="sans">ResearchPilot AI</text><text x="236" y="112" font-size="15.0" fill="#2d3c52" class="sans">Five LangGraph agents run hybrid RAG and</text><text x="236" y="134" font-size="15.0" fill="#2d3c52" class="sans">an adversarial review loop for cited reports.</text><rect x="236" y="156" width="85.8" height="28" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="278.9" y="174.2" text-anchor="middle" font-size="12" fill="#2d3c52" class="mono">LangGraph</text><rect x="327.8" y="156" width="93" height="28" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="374.3" y="174.2" text-anchor="middle" font-size="12" fill="#2d3c52" class="mono">Next.js 14</text><rect x="426.8" y="156" width="71.4" height="28" rx="4" fill="#edf3fc" stroke="#b8cbe8" stroke-width="0.8"/><text x="462.5" y="174.2" text-anchor="middle" font-size="12" fill="#2d3c52" class="mono">FastAPI</text><rect x="236" y="200" width="166" height="38" rx="19" fill="#edf3fc" stroke="#6d28d9" stroke-width="1.5"/><text x="319" y="224" text-anchor="middle" font-size="13.0" font-weight="600" letter-spacing="0.8" fill="#0f172a" class="mono">VIEW REPO &#8599;</text>
+<rect width="600" height="268" rx="12" filter="url(#grain)" pointer-events="none"/>
+</svg>
